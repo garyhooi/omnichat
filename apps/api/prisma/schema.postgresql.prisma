@@ -40,6 +40,8 @@ model Conversation {
   assignedUsername String?
   specialistUsername String?
   resolvedByUsername String?
+  // When the conversation last moved to "resolved"; null while it is open.
+  resolvedAt DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

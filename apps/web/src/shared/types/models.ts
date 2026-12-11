@@ -61,6 +61,8 @@ export interface Conversation {
   assignedUsername?: string | null
   specialistUsername?: string | null
   resolvedByUsername?: string | null
+  /** When the conversation last moved to "resolved" (null while open). */
+  resolvedAt?: string | null
   createdAt: string
   updatedAt: string
   agent?: ConversationAgent | null

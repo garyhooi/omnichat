@@ -279,7 +279,10 @@ export class ChatService {
       where: { id: conversationId },
       data: { 
         status: 'resolved',
-        resolvedByUsername
+        resolvedByUsername,
+        // Stamped here so the admin console can show WHEN the chat was
+        // resolved — updatedAt is rewritten by later writes (reviews, remarks).
+        resolvedAt: new Date(),
       },
     });
   }
@@ -288,7 +291,12 @@ export class ChatService {
   async updateConversationStatus(conversationId: string, status: string) {
     return this.prisma.conversation.update({
       where: { id: conversationId },
-      data: { status },
+      data: {
+        status,
+        // Re-opening a resolved chat clears the stamp; resolving one here
+        // stamps it, so the field always matches the current status.
+        resolvedAt: status === 'resolved' ? new Date() : null,
+      },
     });
   }
 

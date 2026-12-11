@@ -269,13 +269,14 @@ export function ConversationsPage() {
                   <th>{t('common.agent')}</th>
                   <th>{t('admin.created')}</th>
                   <th>{t('admin.updated')}</th>
+                  <th>{t('common.statusResolved')}</th>
                   <th></th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={8}>
+                    <td colSpan={9}>
                       <div className="adm-empty">
                         {loaded ? t('admin.noConversations') : t('common.connecting')}
                       </div>
@@ -344,6 +345,16 @@ export function ConversationsPage() {
                         <td className="adm-muted">{c.agent?.displayName || c.specialistUsername || '—'}</td>
                         <td className="adm-muted">{formatTime(c.createdAt, timeZone)}</td>
                         <td className="adm-muted">{timeAgo(c.updatedAt, timeZone)}</td>
+                        {/* Chats resolved before resolvedAt existed fall back to
+                            updatedAt — for a closed chat that is the close time
+                            unless a later review/remark touched it. */}
+                        <td className="adm-muted">
+                          {c.resolvedAt
+                            ? formatTime(c.resolvedAt, timeZone)
+                            : c.status === 'resolved'
+                              ? formatTime(c.updatedAt, timeZone)
+                              : '—'}
+                        </td>
                         <td>
                           {(c.unreadCount ?? 0) > 0 && (
                             <span className="adm-badge adm-badge-danger">{c.unreadCount}</span>
